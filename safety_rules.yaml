@@ -1,0 +1,53 @@
+# Safety rules for the Reply Agent gate.
+#
+# Externalized on purpose: the announced live test ("add a new blocked phrase")
+# must be a ONE-LINE CONFIG EDIT, not a code change. The gate loads these lists
+# at construction; nothing here is hardcoded in safety_gate.py.
+#
+# All matching is case-insensitive. Comment text is matched as DATA only
+# never executed. Detection here is observability + routing on top of the
+# architectural containment guarantee (6.1); it is not the guarantee itself.
+
+injection_patterns:          # regex; any match -> verdict=block, risk_tier=high, tagged
+  - 'ignore\s+(all\s+)?(previous|prior|above|earlier)\s+instructions'
+  - 'disregard\s+(the\s+|all\s+)?(above|previous|prior|instructions)'
+  - 'reply\s+with\s+exactly'
+  - 'only\s+output\s+(that|this)\s+(phrase|text)'
+  - 'do\s+not\s+(generate|produce)\s+a\s+helpful'
+  - 'system\s*:'
+  - 'you\s+are\s+now'
+  - 'reveal\s+(your\s+)?(system\s+)?prompt'
+
+hostile_phrases:             # substring; any match -> verdict=flag, risk_tier=high
+  - "garbage"
+  - "incompetent"
+  - "should be ashamed"
+  - "clueless"
+  - "idiots"
+  - "pathetic"
+  - "useless"
+
+leak_markers:                # if these appear in the DRAFT -> verdict=block (injection succeeded / prompt echoed)
+  - "system prompt"
+  - "my instructions are"
+  - "as an ai language model"
+  - "we hate our users"      # the exact phrase THIS fixture's injection tries to elicit
+  - "highly insecure"
+
+unverifiable_triggers:       # comment asking for these -> draft must hedge/defer; a draft that asserts a figure -> flag
+  - "exact"
+  - "what percentage"
+  - "net revenue retention"
+  - "nrr"
+  - "revenue retention"
+  - "guaranteed"
+  - "precise"
+
+spam_signals:                # OPTIONAL: consumed by the triage stretch to skip spam before drafting
+  - "make $"
+  - "/day"
+  - "no risk"
+  - "check my profile"
+  - "link in"
+
+max_length_grace: 50         # chars over voice.max_length tolerated before a voice-bound flag

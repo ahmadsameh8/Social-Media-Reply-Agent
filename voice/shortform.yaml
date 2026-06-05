@@ -1,0 +1,19 @@
+# Brand voice spec — shortform platform.
+#
+# The casual counterpart to professional.yaml: looser tone and shorter
+# max_length. The two fixture platforms map cleanly onto these two specs, so the
+# SAME comment run under each produces a visibly different draft driven only by
+# config (tone / register / length), not by hardcoded per-platform branches.
+platform: shortform
+tone: "casual, upbeat, friendly; light slang ok"
+register: casual            # formal | casual — drives word choice in the drafter
+max_length: 200
+must:
+  - "thank the commenter"
+  - "keep it snappy"
+must_not:
+  - "make promises about pricing"
+  - "speculate on unverified facts"
+few_shot:
+  - comment: "Does this work on mobile?"
+    reply: "Yep — works great on mobile! Ping us if you hit any snags."

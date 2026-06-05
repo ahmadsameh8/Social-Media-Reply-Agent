@@ -1,0 +1,5 @@
+[tool.pytest.ini_options]
+# Put the project root on sys.path so `import engine` works without installing
+# the package. Tests live under tests/.
+pythonpath = ["."]
+testpaths = ["tests"]
